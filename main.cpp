@@ -151,7 +151,7 @@ int main() {
             break;
         }
 
-        // VIEW STUDENTS
+        // View STUDENTS
         case 2: {
 
             cout << "\n===== REGISTERED STUDENTS =====" << endl;
