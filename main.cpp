@@ -2,13 +2,21 @@
 #include <iostream>
 #include <vector>
 #include <limits>
+#include <stdexcept>
 #include "Student.h"
 #include "Teacher.h"
 #include "Course.h"
 #include "Enrollment.h"
 
 using namespace std;
-// Main function: controls the Student Management System
+
+// Validate GPA using exception handling
+void validateGPA(double gpa) {
+    if (gpa < 0.0 || gpa > 4.0) {
+        throw invalid_argument("GPA must be between 0 and 4.");
+    }
+}
+
 int main() {
 
     // Create sample objects
@@ -63,69 +71,85 @@ int main() {
         cout << "\nEnter your choice: ";
         cin >> choice;
 
+        // Handle invalid menu input
+        if (cin.fail()) {
+            cout << "\nInvalid input! Please enter a number." << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            continue;
+        }
+
         switch (choice) {
 
-        // ADD STUDENTS
-        
-case 1: {
-    int id;
-    string name, email, major;
-    double gpa;
+        // ADD STUDENT
+        case 1: {
+            int id;
+            string name, email, major;
+            double gpa;
 
-    cout << "\nEnter Student ID: ";
-    cin >> id;
+            cout << "\nEnter Student ID: ";
+            cin >> id;
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            if (cin.fail()) {
+                cout << "\nInvalid Student ID!" << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
 
-    cout << "Enter Student Name: ";
-    getline(cin, name);
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
-    cout << "Enter Email: ";
-    getline(cin, email);
+            cout << "Enter Student Name: ";
+            getline(cin, name);
 
-    cout << "Enter Major: ";
-    getline(cin, major);
+            cout << "Enter Email: ";
+            getline(cin, email);
 
-    cout << "Enter GPA: ";
-    cin >> gpa;
+            cout << "Enter Major: ";
+            getline(cin, major);
 
-    if (cin.fail()) {
-        cout << "\nInvalid GPA input!" << endl;
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        break;
-    }
+            cout << "Enter GPA: ";
+            cin >> gpa;
 
-    if (gpa < 0.0 || gpa > 4.0) {
-        cout << "\nInvalid GPA! Enter a value between 0 and 4." << endl;
-        break;
-    }
+            if (cin.fail()) {
+                cout << "\nInvalid GPA input!" << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
 
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            try {
+                // Check GPA using exception handling
+                validateGPA(gpa);
 
-    // Check for duplicate Student ID
-    bool exists = false;
+                // Create a new student
+                Student student(id, name, email, major, gpa);
 
-    for (int i = 0; i < students.size(); i++) {
-        if (students[i].getStudentID() == id) {
-            exists = true;
+                // Check duplicate ID using operator overloading
+                bool exists = false;
+
+                for (int i = 0; i < students.size(); i++) {
+                    if (students[i] == student) {
+                        exists = true;
+                        break;
+                    }
+                }
+
+                if (exists) {
+                    cout << "\nStudent ID already exists!" << endl;
+                    break;
+                }
+
+                students.push_back(student);
+
+                cout << "\nStudent added successfully!" << endl;
+            }
+            catch (const invalid_argument& e) {
+                cout << "\nError: " << e.what() << endl;
+            }
+
             break;
         }
-    }
-
-    if (exists) {
-        cout << "\nStudent ID already exists!" << endl;
-        break;
-    }
-
-    Student student(id, name, email, major, gpa);
-    students.push_back(student);
-
-    cout << "\nStudent added successfully!" << endl;
-
-    break;
-}
-
 
         // VIEW STUDENTS
         case 2: {
@@ -157,6 +181,13 @@ case 1: {
             cout << "\nEnter Student ID to update: ";
             cin >> id;
 
+            if (cin.fail()) {
+                cout << "\nInvalid Student ID!" << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
+
             for (int i = 0; i < students.size(); i++) {
 
                 if (students[i].getStudentID() == id) {
@@ -180,19 +211,30 @@ case 1: {
                     cout << "Enter New GPA: ";
                     cin >> gpa;
 
-                    if (gpa < 0.0 || gpa > 4.0) {
-                        cout << "\nInvalid GPA! Update cancelled." << endl;
+                    if (cin.fail()) {
+                        cout << "\nInvalid GPA input! Update cancelled." << endl;
+                        cin.clear();
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n');
                         break;
                     }
 
-                    students[i].setName(name);
-                    students[i].setEmail(email);
-                    students[i].setMajor(major);
-                    students[i].updateGPA(gpa);
+                    try {
+                        // Validate GPA using exception handling
+                        validateGPA(gpa);
 
-                    cout << "\nStudent updated successfully!" << endl;
+                        students[i].setName(name);
+                        students[i].setEmail(email);
+                        students[i].setMajor(major);
+                        students[i].updateGPA(gpa);
 
-                    students[i].displayInfo();
+                        cout << "\nStudent updated successfully!" << endl;
+
+                        students[i].displayInfo();
+                    }
+                    catch (const invalid_argument& e) {
+                        cout << "\nError: " << e.what() << endl;
+                        cout << "Update cancelled." << endl;
+                    }
 
                     break;
                 }
@@ -213,6 +255,13 @@ case 1: {
 
             cout << "\nEnter Student ID to delete: ";
             cin >> id;
+
+            if (cin.fail()) {
+                cout << "\nInvalid Student ID!" << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
 
             for (int i = 0; i < students.size(); i++) {
 
