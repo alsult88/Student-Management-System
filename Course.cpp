@@ -17,7 +17,7 @@ void Course::displayInfo() const {
 int Course::getCourseID() const {
     return courseID;
 }
-
+// Return the cource name
 string Course::getCourseName() const {
     return courseName;
 }
