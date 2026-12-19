@@ -7,7 +7,7 @@ Course::Course(int id, string name, int credits) {
     courseName = name;
     creditHours = credits;
 }
-
+// Display all course details
 void Course::displayInfo() const {
     cout << "\nCourse ID: " << courseID << endl;
     cout << "Course Name: " << courseName << endl;
