@@ -3,7 +3,7 @@
 
 #include <string>
 using namespace std;
-
+// Course class stores information about a university course
 class Course {
 private:
     int courseID;
