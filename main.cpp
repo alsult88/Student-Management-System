@@ -41,7 +41,7 @@ int main() {
 
     cout << "\nWelcome to Student Management System!" << endl;
 
-    // Display teacher information
+    // Display teacher info
     cout << "\n===== TEACHER INFORMATION =====" << endl;
     teacher1.displayInfo();
 
