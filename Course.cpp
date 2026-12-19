@@ -1,0 +1,23 @@
+#include "Course.h"
+#include <iostream>
+using namespace std;
+
+Course::Course(int id, string name, int credits) {
+    courseID = id;
+    courseName = name;
+    creditHours = credits;
+}
+
+void Course::displayInfo() const {
+    cout << "\nCourse ID: " << courseID << endl;
+    cout << "Course Name: " << courseName << endl;
+    cout << "Credit Hours: " << creditHours << endl;
+}
+
+int Course::getCourseID() const {
+    return courseID;
+}
+
+string Course::getCourseName() const {
+    return courseName;
+}
