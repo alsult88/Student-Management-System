@@ -65,7 +65,7 @@ int main() {
 
         switch (choice) {
 
-        // ADD STUDENT
+        // ADD STUDENTS
         
 case 1: {
     int id;
