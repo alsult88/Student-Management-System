@@ -8,7 +8,7 @@
 #include "Enrollment.h"
 
 using namespace std;
-
+// Main function: controls the Student Management System
 int main() {
 
     // Create sample objects
