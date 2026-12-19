@@ -13,7 +13,7 @@ void Course::displayInfo() const {
     cout << "Course Name: " << courseName << endl;
     cout << "Credit Hours: " << creditHours << endl;
 }
-
+// Return the course ID
 int Course::getCourseID() const {
     return courseID;
 }
