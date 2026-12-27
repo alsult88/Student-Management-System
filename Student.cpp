@@ -1,16 +1,14 @@
-
-#include "Student.h"       // Includes Student.h, which contains the Student class declaration
-#include <iostream>        // Includes input/output library for cout and endl
-using namespace std;       // Allows us to use cout and endl without writing std::
-
+#include "Student.h"       
+#include <iostream>        
+using namespace std;       
 // Constructor: initialize student information
 Student::Student(int id, string name, string email,
                  string major, double GPA)
     : Person(name, email) { // Calls the parent class (Person) constructor to initialize name and email
 
     studentID = id;          // Assigns the received ID to the student's ID variable
-    this->major = major;     // Assigns the received major to this object's major variable
-    this->GPA = GPA;         // Assigns the received GPA to this object's GPA variable
+    this->major = major;    
+    this->GPA = GPA;         
 }                            // Ends the constructor
 
 // Display student information
@@ -21,16 +19,13 @@ void Student::displayInfo() const { // Defines the displayInfo function; const m
     cout << "Major: " << major << endl;            
     cout << "GPA: " << GPA << endl;                
 }                           
-
-
 int Student::getStudentID() const { // Defines a getter function that returns the student ID
     return studentID;               // Sends the student ID back to the caller
 }                            
 
-double Student::getGPA() const { // Defines a getter function that returns the GPA
-    return GPA;                  // Sends the student's GPA back to the caller
+double Student::getGPA() const { 
+    return GPA;                  
 }                            
-
 
 void Student::updateGPA(double newGPA) { // Receives a new GPA value to update the current GPA
     if (newGPA >= 0.0 && newGPA <= 4.0) { // Checks if GPA is between 0 and 4
@@ -42,17 +37,16 @@ void Student::updateGPA(double newGPA) { // Receives a new GPA value to update t
     }
 }                            
 
-
 void Student::setName(string newName) { // Receives a new name
     name = newName;                      // Changes the student's name inherited from Person
 }                           
 
-void Student::setEmail(string newEmail) { // Receives a new email
-    email = newEmail;                      // Changes the student's email inherited from Person
+void Student::setEmail(string newEmail) { 
+    email = newEmail;                     
 }                            
 
-void Student::setMajor(string newMajor) { // Receives a new major
-    major = newMajor;                      // Changes the student's major
+void Student::setMajor(string newMajor) { 
+    major = newMajor;                      
 }                            
 
 // Operator overloading: compare students by their IDs
