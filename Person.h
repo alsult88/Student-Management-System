@@ -17,7 +17,6 @@ public:
 
 
     // Declares a virtual function called displayInfo
-    // const means it cannot modify the object's member variables
     // = 0 makes this a pure virtual function
     // This means derived classes MUST implement this function
     virtual void displayInfo() const = 0;
