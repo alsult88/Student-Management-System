@@ -1,8 +1,5 @@
-// Checks whether ENROLLMENT_H has NOT been defined before
 #ifndef ENROLLMENT_H
-// defines ENROLLMENT_H so this file is not included again
 #define ENROLLMENT_H
-// Includes Student.h so we can use the Student class
 #include "Student.h"
 // Includes Course.h so we can use the Course class
 #include "Course.h"
