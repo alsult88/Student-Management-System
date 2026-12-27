@@ -1,6 +1,6 @@
 #include "Enrollment.h" //  Includes the Enrollment header file, which contains the class declaration
-#include <iostream> //Includes the input/output library so we can use cout and end
-using namespace std; // Allows us to use cout and endl without writing std:: before them
+#include <iostream> 
+using namespace std; 
 
 Enrollment::Enrollment(Student* student, Course* course) {
     this->student = student; // Stores the student pointer inside the current Enrollment object
